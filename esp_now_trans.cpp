@@ -35,7 +35,7 @@ void init_esp_now(void) {
     }
 
     //绑定发射和接受回调函数
-    esp_now_register_send_cb(on_data_sent);
+    esp_now_register_send_cb((esp_now_send_cb_t) on_data_sent);
     esp_now_register_recv_cb(on_data_recv);
 
     Serial.println("InitESPNow over!");
